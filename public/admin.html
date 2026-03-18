@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Maria's Cleaning Service</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+  
+  <div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-800">📊 Admin Dashboard</h1>
+          <p class="text-gray-600 mt-2">Maria's Cleaning Service - All Bookings</p>
+        </div>
+        <a href="/" class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg">← Back to Booking</a>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-gray-600 text-sm font-medium">Total Bookings</h3>
+        <p class="text-4xl font-bold text-blue-600 mt-2" id="totalBookings">0</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-gray-600 text-sm font-medium">Today's Bookings</h3>
+        <p class="text-4xl font-bold text-green-600 mt-2" id="todayBookings">0</p>
+      </div>
+      <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-gray-600 text-sm font-medium">Last 7 Days</h3>
+        <p class="text-4xl font-bold text-purple-600 mt-2" id="weekBookings">0</p>
+      </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-2xl font-bold text-gray-800">All Bookings</h2>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Name</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Phone</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Address</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Service</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Date</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Time</th>
+              <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Booked</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsBody" class="divide-y divide-gray-200">
+            <tr>
+              <td colspan="7" class="px-6 py-8 text-center text-gray-500">
+                <p>Loading bookings...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="text-center py-12 hidden">
+        <p class="text-gray-500 text-lg">No bookings yet.</p>
+        <p class="text-gray-400 mt-2">Bookings will appear here as customers submit the form.</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center mt-8 text-gray-500 text-sm">
+      <p>Data refreshes automatically. Close and reopen to manually refresh.</p>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

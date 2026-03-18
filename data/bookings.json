@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1773846061953",
+    "businessId": "1",
+    "name": "Test Customer",
+    "phone": "5551234567",
+    "address": "123 Test St",
+    "service": "Standard Clean",
+    "date": "2026-03-25",
+    "time": "09:00",
+    "createdAt": "2026-03-18T15:01:01.953Z"
+  },
+  {
+    "id": "1773846887364",
+    "businessId": "1",
+    "name": "Bob Dole",
+    "phone": "555-555-1212",
+    "address": "123 NW 121st Ave",
+    "service": "Deep Clean",
+    "date": "2026-03-21",
+    "time": "12:00",
+    "createdAt": "2026-03-18T15:14:47.364Z"
+  },
+  {
+    "id": "1773846996604",
+    "businessId": "1",
+    "name": "Bob Bob",
+    "phone": "555-555-1234",
+    "address": "123 NW 122nd Ave",
+    "service": "Move-Out Clean",
+    "date": "2026-03-21",
+    "time": "18:00",
+    "createdAt": "2026-03-18T15:16:36.604Z"
+  }
+]

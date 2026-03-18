@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maria's Cleaning Service - Book Now</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .fade-in {
+      animation: fadeIn 0.3s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+  
+  <div class="container mx-auto px-4 py-8">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-2">🧹 Maria's Cleaning Service</h1>
+      <p class="text-lg text-gray-600">Professional house cleaning for busy families</p>
+      <p class="text-sm text-gray-500 mt-2">Book your appointment in seconds</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Booking Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">Book Your Appointment</h2>
+          
+          <form id="bookingForm" class="space-y-6">
+            <!-- Name -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                required 
+                placeholder="John Smith"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+              <span class="error text-red-500 text-sm mt-1 hidden"></span>
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                required 
+                placeholder="(555) 123-4567"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+              <span class="error text-red-500 text-sm mt-1 hidden"></span>
+            </div>
+
+            <!-- Address -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Address *</label>
+              <input 
+                type="text" 
+                id="address" 
+                name="address" 
+                required 
+                placeholder="123 Main St, Springfield"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+              <span class="error text-red-500 text-sm mt-1 hidden"></span>
+            </div>
+
+            <!-- Service -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Service *</label>
+              <select 
+                id="service" 
+                name="service" 
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="">-- Select a service --</option>
+                <!-- Populated by JavaScript -->
+              </select>
+              <span class="error text-red-500 text-sm mt-1 hidden"></span>
+            </div>
+
+            <!-- Date -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Date *</label>
+              <input 
+                type="date" 
+                id="date" 
+                name="date" 
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+              <span class="error text-red-500 text-sm mt-1 hidden"></span>
+            </div>
+
+            <!-- Time Slot -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-3">Time Slot *</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                  <input type="radio" name="time" value="09:00" required class="w-4 h-4 text-blue-600">
+                  <span class="ml-3 text-gray-700">9:00 AM</span>
+                </label>
+                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                  <input type="radio" name="time" value="12:00" class="w-4 h-4 text-blue-600">
+                  <span class="ml-3 text-gray-700">12:00 PM</span>
+                </label>
+                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                  <input type="radio" name="time" value="15:00" class="w-4 h-4 text-blue-600">
+                  <span class="ml-3 text-gray-700">3:00 PM</span>
+                </label>
+                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                  <input type="radio" name="time" value="18:00" class="w-4 h-4 text-blue-600">
+                  <span class="ml-3 text-gray-700">6:00 PM</span>
+                </label>
+              </div>
+              <span class="error text-red-500 text-sm mt-1 hidden"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+              type="submit" 
+              id="submitBtn"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-lg transition duration-200 text-lg"
+            >
+              Book Appointment
+            </button>
+          </form>
+
+          <!-- Error Alert -->
+          <div id="errorAlert" class="mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded hidden">
+            <ul id="errorList" class="list-disc pl-5"></ul>
+          </div>
+
+          <!-- Success Message -->
+          <div id="successMessage" class="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded hidden fade-in">
+            <h3 class="font-bold text-lg mb-2">✓ Booking Confirmed!</h3>
+            <p class="mb-2">Your appointment has been scheduled.</p>
+            <p class="text-sm">We will contact you shortly to confirm the details.</p>
+            <button type="button" onclick="location.reload()" class="mt-4 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded">
+              Book Another
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services & Info Sidebar -->
+      <div class="lg:col-span-1 space-y-6">
+        <!-- Services Card -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-bold text-gray-800 mb-4">Our Services</h3>
+          <div id="servicesList" class="space-y-3">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Why Choose Us Card -->
+        <div class="bg-indigo-600 text-white rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-bold mb-4">Why Choose Us?</h3>
+          <ul class="space-y-2 text-sm">
+            <li>✓ Professional & Reliable</li>
+            <li>✓ Affordable Pricing</li>
+            <li>✓ Eco-Friendly Products</li>
+            <li>✓ Same-Day Booking</li>
+            <li>✓ Fully Insured</li>
+          </ul>
+        </div>
+
+        <!-- Contact Card -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Need Help?</h3>
+          <p class="text-gray-600 text-sm mb-2">Call us anytime:</p>
+          <p class="text-2xl font-bold text-blue-600">(555) 123-4567</p>
+          <p class="text-gray-500 text-sm mt-4">Available Mon-Sat, 8am-6pm</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Link (hidden in normal view, for demo purposes) -->
+    <div class="text-center mt-12">
+      <a href="/admin.html" class="text-gray-500 hover:text-gray-700 text-sm underline">Admin Dashboard →</a>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

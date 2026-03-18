@@ -1,0 +1,21 @@
+{
+  "name": "marias-cleaning-service",
+  "version": "1.0.0",
+  "description": "Cleaning business booking MVP",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": ["cleaning", "booking", "MVP"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
